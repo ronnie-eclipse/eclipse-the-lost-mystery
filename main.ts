@@ -1,4 +1,4 @@
-// ECLIPSE: The Lost Mystery — Chapters 1–7 (Node 22, standard library only).
+// ECLIPSE: The Lost Mystery — Chapters 1–8 (Node 22, standard library only).
 // The game is this directory's game/ folder: plain static files a desktop browser
 // loads offline (game/index.html and its ES modules, no library, no network request).
 // This program hands it in: it copies game/ and screenshots/ from beside this file
@@ -7,10 +7,12 @@
 // The game is built chapter by chapter: Chapter 1 ("The Letter"), Chapter 2
 // ("The Old Library"), Chapter 3 ("The Observatory"), Chapter 4 ("The Forgotten
 // Hospital"), Chapter 5 ("The Underground Laboratory"), Chapter 6 ("The Dark
-// Forest") and Chapter 7 ("The Abandoned Church") are complete here; the main
-// arc is finished in seven chapters, and later chapters plug into the same
-// chapter registry (story.js CHAPTERS) with their own scenes, flags and
-// revelations; flags and inventory carry across chapters.
+// Forest") and Chapter 7 ("The Abandoned Church") are complete here; Chapter 8
+// ("The Railway Station") is the epilogue — the station master, the last train,
+// and the final choice of where the truth goes. The main arc is finished in
+// eight chapters, and later chapters plug into the same chapter registry
+// (story.js CHAPTERS) with their own scenes, flags and revelations; flags and
+// inventory carry across chapters.
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
