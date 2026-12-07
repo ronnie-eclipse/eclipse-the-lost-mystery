@@ -68,6 +68,9 @@ export class Journal {
       if (state.flags.metElena) {
         html += '<p><b>Elena Marsh</b> — alive, and waiting in the abandoned church. She has been hiding for fifteen years, and she knows every clue Adrian has followed.</p>';
       }
+      if (state.flags.metBram) {
+        html += '<p><b>Elias Bram</b> — station master of Blackwood, thirty years on this platform. He kept Harrow’s waybill for fifteen years, and he remembers the night the sun died.</p>';
+      }
       if (state.clues.includes('medicalFile')) {
         html += '<p><b>Dr. Anselm Hart</b> — the doctor of the underground laboratory. Dead in 1915, but his log and his confession are still down there, waiting to be read.</p>';
       }
@@ -85,6 +88,7 @@ export class Journal {
         if (s === 'lab') html += '<p><b>The Underground Laboratory</b> — an engine built to catch the eclipse, a vault, and the man who started it all.</p>';
         if (s === 'forest') html += '<p><b>The Dark Forest</b> — fog, fireflies, and a warden who keeps the paths. Elena’s red ribbons mark the way to the old church.</p>';
         if (s === 'church') html += '<p><b>The Abandoned Church</b> — empty pews, cracked stained glass, and candles lit by a hand that has waited fifteen years. Elena is here.</p>';
+        if (s === 'station') html += '<p><b>Blackwood Railway Station</b> — the morning train at platform 1, a departures board that still says 23:40, and a station master who kept the waybill for fifteen years.</p>';
       }
       this.content.innerHTML = html;
     } else {

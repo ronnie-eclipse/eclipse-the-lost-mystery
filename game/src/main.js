@@ -50,7 +50,7 @@ export class Game {
       selectedItem: null,
       clues: [],
       boardLinks: [],
-      puzzles: { safe: false, symbol: false, archive: false, telescope: false, drawer: false, medicine: false, filing: false, engine: false, vault: false, trail: false, lanterns: false, gate: false, crypt: false, bell: false },
+      puzzles: { safe: false, symbol: false, archive: false, telescope: false, drawer: false, medicine: false, filing: false, engine: false, vault: false, trail: false, lanterns: false, gate: false, crypt: false, bell: false, timetable: false, signal: false },
       visited: [],
       ending: null,
       startedAt: Date.now(),
@@ -193,6 +193,10 @@ export class Game {
     }
     if (chapterId === 'ch7') {
       this.beginChapter7();
+      return;
+    }
+    if (chapterId === 'ch8') {
+      this.beginChapter8();
       return;
     }
     if (fresh || chapterId !== this.state.chapter) this.state = this.freshState();
@@ -590,6 +594,84 @@ export class Game {
     this.narrate('The gate swings shut behind me. The old church stands in the clearing, its east window catching the first light of the morning — and the candles inside are lit. Someone is in here.');
   }
 
+  beginChapter8() {
+    const carried = this.save.loadAutosave();
+    if (!carried) {
+      this.state = this.freshState();
+      const s = this.state;
+      s.inventory = ['letter', 'photograph', 'key', 'watch', 'knife', 'flashlight', 'medallion', 'journal', 'letter2', 'card', 'gazette1914', 'badge', 'letter3', 'starlog', 'harrowLetter', 'finalLetter', 'wristband', 'hospitalLedger', 'medicalFile', 'labKey', 'experimentLog', 'deed', 'confession', 'elenaFinal', 'ribbon', 'elenaLantern', 'trueDeed'];
+      s.flags = { hasLetter: true, hasKey: true, hasFlashlight: true, hasKnife: true, hasMedallion: true, metSilas: true, silasKnowsPhoto: true, drawerOpen: true, boxOpen: true, metAldous: true, aldousKnowsBadge: true, ch2Card: true, archiveOpen: true, metVane: true, vaneTrusts: true, telescopeAligned: true, chartRead: true, drawer3Open: true, vaneFinalDone: true, metAgnes: true, agnesTrusts: true, recordsOpen: true, ledgerRead: true, filingOpen: true, agnesFinalDone: true, metHarrow: true, harrowFinalDone: true, engineOn: true, vaultOpen: true, logRead: true, fullEvidence: true, ch5Choice: 'truth', metWarden: true, wardenTrusts: true, trailDone: true, lanternsLit: true, gateOpen: true, wardenFinalDone: true, wardenLogRead: true, metElena: true, elenaTrusts: true, cryptOpen: true, bellRung: true, elenaFinalDone: true, ch7Choice: 'reunion' };
+      s.clues = ['letter', 'photo', 'journalPage', 'watch', 'medallion', 'solicitor', 'card', 'gazette1914', 'badge', 'starlog', 'chart', 'harrow', 'finalLetter', 'wristband', 'ledger', 'medicalFile', 'labKey', 'experimentLog', 'deed', 'confession', 'elenaFinal', 'wardenLog', 'ribbon', 'elenaLantern', 'elenaNote', 'cryptNote', 'hymnBoard', 'trueDeed'];
+      s.puzzles = { safe: true, symbol: true, archive: true, telescope: true, drawer: true, medicine: true, filing: true, engine: true, vault: true, trail: true, lanterns: true, gate: true, crypt: true, bell: true, timetable: false, signal: false };
+      s.visited = ['exterior', 'foyer', 'study', 'library', 'observatory', 'hospital', 'lab', 'forest', 'church'];
+    }
+    const s = this.state;
+    // Whatever the autosave held, Chapter 8 needs the Chapter 7 end-state:
+    // the true deed most of all — it is the proof the station master will recognise.
+    for (const id of ['letter', 'photograph', 'key', 'watch', 'knife', 'flashlight', 'medallion', 'journal', 'letter2', 'card', 'gazette1914', 'badge', 'letter3', 'starlog', 'harrowLetter', 'finalLetter', 'wristband', 'hospitalLedger', 'medicalFile', 'labKey', 'experimentLog', 'deed', 'confession', 'elenaFinal', 'ribbon', 'elenaLantern', 'trueDeed']) {
+      if (!s.inventory.includes(id)) s.inventory.push(id);
+    }
+    Object.assign(s.flags, { hasLetter: true, hasKey: true, hasFlashlight: true, hasKnife: true, hasMedallion: true, drawerOpen: true, boxOpen: true, metAldous: true, aldousKnowsBadge: true, ch2Card: true, archiveOpen: true, metVane: true, vaneTrusts: true, telescopeAligned: true, chartRead: true, drawer3Open: true, vaneFinalDone: true, metAgnes: true, agnesTrusts: true, recordsOpen: true, ledgerRead: true, filingOpen: true, agnesFinalDone: true, metHarrow: true, harrowFinalDone: true, engineOn: true, vaultOpen: true, logRead: true, metWarden: true, wardenTrusts: true, trailDone: true, lanternsLit: true, gateOpen: true, wardenFinalDone: true, metElena: true, elenaTrusts: true, cryptOpen: true, bellRung: true, elenaFinalDone: true });
+    for (const c of ['letter', 'photo', 'journalPage', 'watch', 'medallion', 'solicitor', 'card', 'gazette1914', 'badge', 'starlog', 'chart', 'harrow', 'finalLetter', 'wristband', 'ledger', 'medicalFile', 'labKey', 'experimentLog', 'deed', 'confession', 'elenaFinal', 'wardenLog', 'ribbon', 'elenaLantern', 'elenaNote', 'cryptNote', 'hymnBoard', 'trueDeed']) {
+      if (!s.clues.includes(c)) s.clues.push(c);
+    }
+    s.puzzles.safe = true;
+    s.puzzles.symbol = true;
+    s.puzzles.archive = true;
+    s.puzzles.telescope = true;
+    s.puzzles.drawer = true;
+    s.puzzles.medicine = true;
+    s.puzzles.filing = true;
+    s.puzzles.engine = true;
+    s.puzzles.vault = true;
+    s.puzzles.trail = true;
+    s.puzzles.lanterns = true;
+    s.puzzles.gate = true;
+    s.puzzles.crypt = true;
+    s.puzzles.bell = true;
+    if (!s.flags.ch7Choice) s.flags.ch7Choice = 'reunion';
+    s.chapter = 'ch8';
+    s.scene = 'station';
+    s.visited = [...new Set([...(s.visited || []), 'station'])];
+    s.puzzles.timetable = false;
+    s.puzzles.signal = false;
+    s.flags.officeOpen = false;
+    s.flags.signalDone = false;
+    s.flags.metBram = false;
+    s.flags.bramTrusts = false;
+    s.flags.bramToldOffice = false;
+    s.flags.bramToldSignals = false;
+    s.flags.bramFinalDone = false;
+    s.flags.bramIntroDone = false;
+    s.flags.ch8Choice = false;
+    for (const id of ['waybill', 'ticket']) {
+      const i = s.inventory.indexOf(id);
+      if (i >= 0) s.inventory.splice(i, 1);
+    }
+    for (const c of ['timetable', 'waybill']) {
+      const ci = s.clues.indexOf(c);
+      if (ci >= 0) s.clues.splice(ci, 1);
+    }
+    this.player.x = SCENES.station.spawnX;
+    this.player.targetX = null;
+    this.started = true;
+    $('title-screen').classList.add('hidden');
+    $('ending-screen').classList.add('hidden');
+    this.inventory.render();
+    this.enterScene('station', true);
+    this.narrate('The forest path opens onto a platform. Blackwood station — the last place in town that still keeps the truth. The station clock stands at 23:40, and a station master in an old uniform is watching me from the signal box.');
+  }
+
+  startStationFinale() {
+    this.narrate('The platform gate swings open, and the morning train answers with a long breath of steam. The station master is walking toward me, the waybill in his hand.');
+    setTimeout(() => {
+      if (!this.dialogue.active) {
+        if (this.state.flags.ch7Choice === 'lettinggo') this.dialogue.start('bram-final-alone');
+        else this.dialogue.start('bram-final');
+      }
+    }, 1600);
+  }
+
   continueGame() {
     if (!this.save.loadAutosave()) return;
     this.audio.ensure();
@@ -651,6 +733,12 @@ export class Game {
       this.state.flags.elenaIntroDone = true;
       setTimeout(() => {
         if (this.state.scene === 'church' && !this.dialogue.active) this.dialogue.start('elena-intro');
+      }, 1400);
+    }
+    if (sceneId === 'station' && !this.state.flags.metBram && !this.state.flags.bramIntroDone) {
+      this.state.flags.bramIntroDone = true;
+      setTimeout(() => {
+        if (this.state.scene === 'station' && !this.dialogue.active) this.dialogue.start('bram-intro');
       }, 1400);
     }
     this.save.autosave();
@@ -736,6 +824,7 @@ export class Game {
     else if (hs.id === 'hut') this.examineWardenLog();
     else if (hs.id === 'altar') this.examineAltar();
     else if (hs.id === 'hymnboard') this.examineHymnBoard();
+    else if (hs.id === 'timetable') this.examineTimetable();
     else this.narrate(hs.look);
   }
 
@@ -760,6 +849,7 @@ export class Game {
         else if (hs.id === 'hut') this.examineWardenLog();
         else if (hs.id === 'altar') this.examineAltar();
         else if (hs.id === 'hymnboard') this.examineHymnBoard();
+        else if (hs.id === 'timetable') this.examineTimetable();
         else this.narrate(hs.look);
         break;
       case 'take': {
@@ -819,6 +909,10 @@ export class Game {
           if (f.cryptOpen && !f.bellRung) this.dialogue.start('elena-bell');
           else if (f.elenaTrusts) this.dialogue.start('elena-elena');
           else this.dialogue.start('elena-remember');
+        } else if (hs.id === 'bram' && f.metBram) {
+          if (f.signalDone && !f.bramFinalDone) this.dialogue.start(f.ch7Choice === 'lettinggo' ? 'bram-final-alone' : 'bram-final');
+          else if (f.bramTrusts) this.dialogue.start('bram-station');
+          else this.dialogue.start('bram-elena');
         } else {
           this.dialogue.start(hs.talk);
         }
@@ -905,6 +999,18 @@ export class Game {
           } else if (this.state.puzzles.bell) {
             this.narrate('The bell has rung — long, short, long — and the tower light burns. Elena is waiting in the light.');
           } else this.puzzles.open('bell');
+        } else if (hs.puzzle === 'timetable') {
+          if (!f.bramTrusts) {
+            this.dialogue.start('bram-intro');
+          } else if (this.state.puzzles.timetable) {
+            this.narrate('The office stands open. The waybill and the ticket — already in my hands.');
+          } else this.puzzles.open('timetable');
+        } else if (hs.puzzle === 'signal') {
+          if (!this.state.puzzles.timetable) {
+            this.narrate('The signal box is behind the office glass — and the office is locked. The departures board would know the hour that opens it.');
+          } else if (this.state.puzzles.signal) {
+            this.narrate('The levers stand in their order — green, amber, red — and the platform gate is open. The morning train is waiting.');
+          } else this.puzzles.open('signal');
         }
         break;
       default:
@@ -968,6 +1074,16 @@ export class Game {
         this.dialogue.start('elena-trust');
       } else {
         this.narrate('She has seen the medallion. She trusts me now.');
+      }
+      return;
+    }
+    if (item === 'trueDeed' && hs.id === 'bram') {
+      if (!this.state.flags.bramTrusts) {
+        this.state.flags.metBram = true;
+        this.state.flags.bramTrusts = true;
+        this.dialogue.start('bram-trust');
+      } else {
+        this.narrate('He has seen the true deed. He trusts me now.');
       }
       return;
     }
@@ -1124,6 +1240,19 @@ export class Game {
     this.narrate('The warden’s log: oak, ash, thorn — moon, star, eclipse — and the gate, 1831.');
   }
 
+  examineTimetable() {
+    const f = this.state.flags;
+    if (!f.timetableRead) {
+      f.timetableRead = true;
+      this.addClue('timetable');
+      this.showDocument('timetableDoc');
+      this.narrate('The departures board: the last train of eclipse night left at 23:40 — one crate, sealed, consigned to Councillor Harrow. A note is pinned beneath it, in Harrow’s hand: the office opens at the hour the sun died.');
+      this.save.autosave();
+      return;
+    }
+    this.narrate('The departures board: last train, eclipse night, 23:40. The note beneath it claims the office opens at 1147 — the hour the sun died. Harrow’s numbers have lied to me before.');
+  }
+
   examineAltar() {
     const f = this.state.flags;
     if (!f.cryptNoteRead) {
@@ -1226,7 +1355,7 @@ export class Game {
       $('ending-hook').textContent = 'Adrian hides the ledger where only he can find it, and tells the town nothing — yet. Elena stays alive because no one knows where to look. But the east wing stairs still lead down. Chapter 5 — The Underground Laboratory.';
     }
     const clues = s.clues.length;
-    const chapterPuzzles = s.chapter === 'ch7' ? ['crypt', 'bell'] : s.chapter === 'ch6' ? ['trail', 'lanterns', 'gate'] : s.chapter === 'ch5' ? ['engine', 'vault'] : s.chapter === 'ch4' ? ['medicine', 'filing'] : s.chapter === 'ch3' ? ['telescope', 'drawer'] : s.chapter === 'ch2' ? ['archive'] : ['safe', 'symbol'];
+    const chapterPuzzles = s.chapter === 'ch8' ? ['timetable', 'signal'] : s.chapter === 'ch7' ? ['crypt', 'bell'] : s.chapter === 'ch6' ? ['trail', 'lanterns', 'gate'] : s.chapter === 'ch5' ? ['engine', 'vault'] : s.chapter === 'ch4' ? ['medicine', 'filing'] : s.chapter === 'ch3' ? ['telescope', 'drawer'] : s.chapter === 'ch2' ? ['archive'] : ['safe', 'symbol'];
     const solved = chapterPuzzles.filter((p) => s.puzzles[p]).length;
     $('ending-stats').textContent = `CLUES ${clues} · PUZZLES SOLVED ${solved} / ${chapterPuzzles.length} · ENDING ${ending.title}${next ? ` · CHAPTER ${next.num} UNLOCKED` : ''}`;
     const again = $('ending-again');

@@ -2473,6 +2473,29 @@ export function drawItemIcon(canvas, icon) {
       ctx.fillStyle = '#c9a86a';
       ctx.beginPath(); ctx.arc(0, 12, 3, 0, Math.PI * 2); ctx.fill();
       break;
+    case 'waybill':
+      ctx.fillStyle = '#e8ddc8';
+      ctx.fillRect(-14, -18, 28, 36);
+      ctx.strokeStyle = '#8a7c5e';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(-10, -11 + i * 6); ctx.lineTo(10, -11 + i * 6); ctx.stroke(); }
+      ctx.strokeStyle = '#2a3a22';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(-10, 6, 20, 8);
+      ctx.fillStyle = '#8a2a2a';
+      ctx.beginPath(); ctx.arc(0, 12, 5, 0, Math.PI * 2); ctx.fill();
+      break;
+    case 'ticket':
+      ctx.fillStyle = '#e8ddc8';
+      ctx.fillRect(-16, -10, 32, 20);
+      ctx.strokeStyle = '#8a7c5e';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(-16, 0); ctx.lineTo(-4, 0); ctx.moveTo(4, 0); ctx.lineTo(16, 0); ctx.stroke();
+      ctx.fillStyle = '#2a4a8a';
+      ctx.fillRect(-13, -7, 8, 4);
+      ctx.fillStyle = '#8a2a2a';
+      ctx.beginPath(); ctx.arc(11, -5, 2.5, 0, Math.PI * 2); ctx.fill();
+      break;
     default:
       ctx.fillStyle = '#c9a86a';
       ctx.beginPath(); ctx.arc(0, 0, 10, 0, Math.PI * 2); ctx.fill();
@@ -2906,6 +2929,315 @@ export function drawChurch(ctx, t, state) {
   vignette(ctx, 0.52);
 }
 
+export function drawStationmaster(ctx, x, y, t) {
+  // Elias Bram, station master: dark navy uniform, brass buttons, cap,
+  // grey moustache, watch chain — a man who has stood on this platform
+  // for thirty years. He sways almost imperceptibly, like a man used to
+  // waiting for trains.
+  const sway = Math.sin(t * 0.8) * 1.5;
+  ctx.save();
+  ctx.translate(x + sway, y);
+  // Shadow.
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.beginPath(); ctx.ellipse(0, 2, 34, 7, 0, 0, Math.PI * 2); ctx.fill();
+  // Long coat.
+  ctx.fillStyle = '#1e2a44';
+  ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(-20, -130); ctx.quadraticCurveTo(0, -140, 20, -130); ctx.lineTo(26, 0); ctx.closePath(); ctx.fill();
+  // Coat skirts and collar.
+  ctx.fillStyle = '#16203a';
+  ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(-22, -46); ctx.lineTo(22, -46); ctx.lineTo(26, 0); ctx.closePath(); ctx.fill();
+  // Brass buttons down the chest.
+  ctx.fillStyle = '#c9a86a';
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(0, -120 + i * 22, 2.5, 0, Math.PI * 2); ctx.fill(); }
+  // Watch chain across the chest.
+  ctx.strokeStyle = '#c9a86a';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(-14, -118); ctx.quadraticCurveTo(0, -100, 14, -118); ctx.stroke();
+  // Arms, hands at his sides, cap in the left hand.
+  ctx.fillStyle = '#1e2a44';
+  ctx.beginPath(); ctx.ellipse(-24, -88, 7, 30, 0.12, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(24, -88, 7, 30, -0.12, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#1e2a44';
+  ctx.beginPath(); ctx.ellipse(-26, -56, 9, 6, 0, 0, Math.PI * 2); ctx.fill();
+  // Face: weathered, grey moustache, kind eyes under a cap brim.
+  ctx.fillStyle = '#cbb49a';
+  ctx.beginPath(); ctx.ellipse(0, -152, 15, 18, 0, 0, Math.PI * 2); ctx.fill();
+  // Moustache.
+  ctx.fillStyle = '#b8b8b0';
+  ctx.beginPath(); ctx.ellipse(-6, -144, 7, 3.5, -0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(6, -144, 7, 3.5, 0.2, 0, Math.PI * 2); ctx.fill();
+  // Eyes, with a catch-light from the platform lamp.
+  for (const ex of [-6, 6]) {
+    ctx.fillStyle = '#241a10';
+    ctx.beginPath(); ctx.arc(ex, -156, 1.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff8e0';
+    ctx.beginPath(); ctx.arc(ex - 0.7, -157, 0.8, 0, Math.PI * 2); ctx.fill();
+  }
+  // Station master's cap, navy with a brass band.
+  ctx.fillStyle = '#1e2a44';
+  ctx.beginPath(); ctx.arc(0, -164, 17, Math.PI, 0); ctx.fill();
+  ctx.fillStyle = '#16203a';
+  ctx.fillRect(-17, -166, 34, 5);
+  ctx.fillStyle = '#c9a86a';
+  ctx.fillRect(-17, -163, 34, 2.5);
+  ctx.fillStyle = '#1e2a44';
+  ctx.beginPath(); ctx.ellipse(0, -164, 20, 5, 0, 0, Math.PI); ctx.fill();
+  ctx.restore();
+}
+
+export function drawStationmasterPortrait(canvas) {
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  const g = ctx.createRadialGradient(w / 2, h * 0.35, 8, w / 2, h / 2, w * 0.75);
+  g.addColorStop(0, '#2a2a30');
+  g.addColorStop(1, '#0e0e16');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, w, h);
+  // Dawn light through the station windows behind him.
+  ctx.fillStyle = 'rgba(255,205,130,0.25)';
+  ctx.fillRect(w * 0.12, h * 0.12, 2, h * 0.4);
+  ctx.fillRect(w * 0.85, h * 0.1, 2, h * 0.4);
+  const cx = w / 2, cy = h * 0.44, s = w / 120;
+  // Weathered face, grey moustache.
+  ctx.fillStyle = '#cbb49a';
+  ctx.beginPath(); ctx.ellipse(cx, cy, 15 * s, 19 * s, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#b8b8b0';
+  ctx.beginPath(); ctx.ellipse(cx - 6 * s, cy + 8 * s, 7 * s, 3.5 * s, -0.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(cx + 6 * s, cy + 8 * s, 7 * s, 3.5 * s, 0.2, 0, Math.PI * 2); ctx.fill();
+  // Eyes, dark, with catch-light from the platform lamp.
+  for (const ex of [-6, 6]) {
+    ctx.fillStyle = '#241a10';
+    ctx.beginPath(); ctx.arc(cx + ex * s, cy - 2 * s, 1.4 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#fff8e0';
+    ctx.beginPath(); ctx.arc(cx + (ex - 0.6) * s, cy - 2.8 * s, 0.7 * s, 0, Math.PI * 2); ctx.fill();
+  }
+  // Heavy grey brows, and a mouth that has kept a secret for fifteen years.
+  ctx.strokeStyle = '#8a8a82';
+  ctx.lineWidth = 1.6 * s;
+  ctx.beginPath(); ctx.moveTo(cx - 11 * s, cy - 9 * s); ctx.lineTo(cx - 2 * s, cy - 8 * s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx + 11 * s, cy - 9 * s); ctx.lineTo(cx + 2 * s, cy - 8 * s); ctx.stroke();
+  ctx.strokeStyle = '#5a3a28';
+  ctx.lineWidth = 1 * s;
+  ctx.beginPath(); ctx.moveTo(cx - 4 * s, cy + 11 * s); ctx.lineTo(cx + 4 * s, cy + 11 * s); ctx.stroke();
+  // Navy cap with brass band.
+  ctx.fillStyle = '#1e2a44';
+  ctx.beginPath(); ctx.arc(cx, cy - 8 * s, 19 * s, Math.PI * 1.02, Math.PI * 1.98); ctx.fill();
+  ctx.fillStyle = '#c9a86a';
+  ctx.fillRect(cx - 19 * s, cy - 9 * s, 38 * s, 2.5 * s);
+  ctx.fillStyle = '#1e2a44';
+  ctx.beginPath(); ctx.ellipse(cx, cy - 8 * s, 22 * s, 5 * s, 0, 0, Math.PI); ctx.fill();
+  // Navy uniform shoulders, brass buttons.
+  ctx.fillStyle = '#1e2a44';
+  ctx.beginPath(); ctx.moveTo(cx - 24 * s, h); ctx.quadraticCurveTo(cx, cy + 26 * s, cx + 24 * s, h); ctx.lineTo(cx + 32 * s, h); ctx.lineTo(cx - 32 * s, h); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#c9a86a';
+  ctx.beginPath(); ctx.arc(cx, cy + 30 * s, 2 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy + 38 * s, 2 * s, 0, Math.PI * 2); ctx.fill();
+  // A lamp's glow at his shoulder.
+  ctx.fillStyle = 'rgba(255,210,120,0.9)';
+  ctx.beginPath(); ctx.arc(cx + 20 * s, cy + 24 * s, 2.5 * s, 0, Math.PI * 2); ctx.fill();
+}
+
+export function drawStation(ctx, t, state) {
+  // Blackwood Railway Station: cold dawn light through high windows, a
+  // platform that has kept one secret for fifteen years. The focal point
+  // is the morning train at platform 1, steam curling in the cold air —
+  // and the station master standing by the signal box, waiting.
+  const wall = ctx.createLinearGradient(0, 0, 0, H);
+  wall.addColorStop(0, '#191922');
+  wall.addColorStop(0.55, '#212028');
+  wall.addColorStop(1, '#121016');
+  ctx.fillStyle = wall;
+  ctx.fillRect(0, 0, W, H);
+  // High windows, dawn gold behind them.
+  for (const wx of [120, 480, 840]) {
+    const sky = ctx.createLinearGradient(0, 60, 0, 190);
+    sky.addColorStop(0, '#2a3a55');
+    sky.addColorStop(0.6, '#c9a86a');
+    sky.addColorStop(1, '#e8c88a');
+    ctx.fillStyle = sky;
+    ctx.fillRect(wx, 60, 150, 130);
+    ctx.strokeStyle = '#3a2c14';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(wx, 60, 150, 130);
+    ctx.beginPath(); ctx.moveTo(wx + 75, 60); ctx.lineTo(wx + 75, 190); ctx.moveTo(wx, 125); ctx.lineTo(wx + 150, 125); ctx.stroke();
+  }
+  // Roof beams.
+  ctx.fillStyle = '#141118';
+  for (let i = 0; i < 5; i++) {
+    ctx.fillRect(i * 280 - 20, 0, 26, 46);
+  }
+  // Platform floor: stone slabs in perspective.
+  const floor = ctx.createLinearGradient(0, 600, 0, H);
+  floor.addColorStop(0, '#26222a');
+  floor.addColorStop(1, '#141118');
+  ctx.fillStyle = floor;
+  ctx.fillRect(0, 600, W, H - 600);
+  ctx.strokeStyle = 'rgba(0,0,0,0.45)';
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 14; i++) {
+    ctx.beginPath(); ctx.moveTo(lerp(0, 620, i / 14), 600); ctx.lineTo(lerp(0, 620, i / 14) + (i - 7) * 2, H); ctx.stroke();
+  }
+  ctx.beginPath(); ctx.moveTo(0, 660); ctx.lineTo(W, 660); ctx.stroke();
+  // The rails, running along the platform edge.
+  ctx.fillStyle = '#0e0c10';
+  ctx.fillRect(0, 596, W, 6);
+  ctx.strokeStyle = '#5a5a62';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, 598); ctx.lineTo(W, 598); ctx.stroke();
+  // The departures board, left — dark chalkboard, chalked times, and a
+  // note pinned beneath in a hand the player knows.
+  ctx.fillStyle = '#1c1a14';
+  ctx.fillRect(90, 150, 200, 180);
+  ctx.strokeStyle = '#3a2c14';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(90, 150, 200, 180);
+  ctx.fillStyle = '#e8ddc8';
+  ctx.font = 'bold 15px Cinzel, serif';
+  ctx.fillText('DEPARTURES', 104, 178);
+  ctx.font = '13px Cinzel, serif';
+  ctx.fillStyle = 'rgba(232,221,200,0.75)';
+  ctx.fillText('07:10  CITY', 104, 206);
+  ctx.fillText('23:40  LAST TRAIN', 104, 230);
+  ctx.fillText('ECLIPSE NIGHT', 104, 252);
+  ctx.fillStyle = '#e8ddc8';
+  ctx.fillRect(120, 272, 60, 34);
+  ctx.fillStyle = '#3a2a1a';
+  ctx.font = '11px Cinzel, serif';
+  ctx.fillText('1147', 136, 294);
+  // The station office door, centre-left — four brass dials on its face.
+  ctx.fillStyle = '#3a2a1a';
+  ctx.fillRect(320, 300, 140, 260);
+  ctx.strokeStyle = '#241a10';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(320, 300, 140, 260);
+  ctx.fillStyle = '#2a1e12';
+  ctx.fillRect(336, 320, 108, 220);
+  ctx.fillStyle = '#e8ddc8';
+  ctx.font = 'bold 13px Cinzel, serif';
+  ctx.fillText('OFFICE', 360, 344);
+  for (let i = 0; i < 4; i++) {
+    const dx = 352 + i * 26;
+    ctx.fillStyle = '#c9a86a';
+    ctx.beginPath(); ctx.arc(dx, 380, 9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#1c130c';
+    ctx.beginPath(); ctx.arc(dx, 380, 5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = '#c9a86a';
+  ctx.beginPath(); ctx.arc(436, 470, 5, 0, Math.PI * 2); ctx.fill();
+  // The signal box, centre — a glass case with three great levers.
+  ctx.fillStyle = 'rgba(120,140,160,0.18)';
+  ctx.fillRect(560, 280, 160, 240);
+  ctx.strokeStyle = '#3a2c14';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(560, 280, 160, 240);
+  const leverColors = ['#3a9a4a', '#c9a86a', '#a01e1e'];
+  for (let i = 0; i < 3; i++) {
+    const lx = 596 + i * 44;
+    ctx.strokeStyle = '#5a5a62';
+    ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(lx, 480); ctx.lineTo(lx + (i === 1 ? 14 : -10), 360); ctx.stroke();
+    ctx.fillStyle = leverColors[i];
+    ctx.beginPath(); ctx.arc(lx + (i === 1 ? 14 : -10), 356, 11, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = '#e8ddc8';
+  ctx.font = '11px Cinzel, serif';
+  ctx.fillText('SIGNAL BOX', 596, 302);
+  // The station clock, stopped at 23:40 — the hour the last train left.
+  ctx.fillStyle = '#e8ddc8';
+  ctx.beginPath(); ctx.arc(665, 135, 42, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#3a2c14';
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.arc(665, 135, 42, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = '#1c130c';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(665, 135); ctx.lineTo(665, 104); ctx.stroke();
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(665, 135); ctx.lineTo(632, 152); ctx.stroke();
+  ctx.fillStyle = '#1c130c';
+  ctx.beginPath(); ctx.arc(665, 135, 3, 0, Math.PI * 2); ctx.fill();
+  // The platform lamp, burning low and steady.
+  ctx.fillStyle = '#1c1a14';
+  ctx.fillRect(724, 300, 12, 260);
+  ctx.fillStyle = 'rgba(255,210,120,0.9)';
+  ctx.beginPath(); ctx.arc(730, 150, 14, 0, Math.PI * 2); ctx.fill();
+  const lampGlow = ctx.createRadialGradient(730, 150, 4, 730, 150, 120);
+  lampGlow.addColorStop(0, 'rgba(255,210,120,0.22)');
+  lampGlow.addColorStop(1, 'rgba(255,210,120,0)');
+  ctx.fillStyle = lampGlow;
+  ctx.beginPath(); ctx.arc(730, 150, 120, 0, Math.PI * 2); ctx.fill();
+  // The morning train at platform 1 — engine and two carriages, dark
+  // green with brass trim. After the signals are worked, its windows
+  // burn warm and the steam thickens: the train is ready.
+  const lit = state && state.puzzles && state.puzzles.signal;
+  ctx.fillStyle = '#1e2a24';
+  ctx.fillRect(980, 240, 250, 240);
+  ctx.fillStyle = '#16201a';
+  ctx.fillRect(980, 240, 90, 240);
+  ctx.fillStyle = '#2a3a30';
+  ctx.fillRect(980, 240, 250, 18);
+  // Brass trim and the engine's chimney.
+  ctx.fillStyle = '#c9a86a';
+  ctx.fillRect(980, 300, 250, 4);
+  ctx.fillRect(1010, 196, 26, 48);
+  ctx.fillStyle = '#16201a';
+  ctx.fillRect(1006, 188, 34, 10);
+  // Carriage windows.
+  for (let i = 0; i < 4; i++) {
+    const wx = 1080 + i * 38;
+    ctx.fillStyle = lit ? 'rgba(255,205,130,0.95)' : 'rgba(120,140,160,0.35)';
+    ctx.fillRect(wx, 280, 26, 44);
+    ctx.strokeStyle = '#3a2c14';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(wx, 280, 26, 44);
+  }
+  // Engine window and number plate.
+  ctx.fillStyle = lit ? 'rgba(255,205,130,0.95)' : 'rgba(120,140,160,0.35)';
+  ctx.fillRect(996, 280, 40, 44);
+  ctx.fillStyle = '#c9a86a';
+  ctx.font = 'bold 13px Cinzel, serif';
+  ctx.fillText('No. 7', 1020, 360);
+  // Wheels.
+  ctx.fillStyle = '#0e0c10';
+  for (const wx of [1010, 1080, 1160, 1210]) {
+    ctx.beginPath(); ctx.arc(wx, 480, 16, 0, Math.PI * 2); ctx.fill();
+  }
+  // Steam from the chimney, curling in the cold air — thicker once the
+  // signals have been worked.
+  for (let i = 0; i < (lit ? 5 : 3); i++) {
+    const sy = 180 - ((t * 22 + i * 34) % 120);
+    const sx = 1023 + Math.sin(t * 1.2 + i * 2) * 10 + (180 - sy) * 0.25;
+    const sa = lit ? 0.22 : 0.13;
+    ctx.fillStyle = `rgba(230,230,230,${sa})`;
+    ctx.beginPath(); ctx.arc(sx, sy, 12 + i * 3, 0, Math.PI * 2); ctx.fill();
+  }
+  // The waiting bench, and yesterday's newspaper on it.
+  ctx.fillStyle = '#3a2a1a';
+  ctx.fillRect(420, 500, 180, 12);
+  ctx.fillRect(420, 530, 180, 10);
+  ctx.fillStyle = '#2a1e12';
+  ctx.fillRect(432, 512, 10, 70);
+  ctx.fillRect(578, 512, 10, 70);
+  ctx.fillStyle = '#e8ddc8';
+  ctx.save();
+  ctx.translate(500, 494);
+  ctx.rotate(-0.06);
+  ctx.fillRect(-30, -8, 60, 16);
+  ctx.restore();
+  // Elias Bram, by the signal box.
+  drawStationmaster(ctx, 865, 600, t);
+  // Cold fog at the platform's edge, drifting.
+  for (let i = 0; i < 3; i++) {
+    const fx = ((t * 12 + i * 420) % 1400) - 60;
+    const fog = ctx.createLinearGradient(fx, 0, fx + 220, 0);
+    fog.addColorStop(0, 'rgba(200,210,230,0)');
+    fog.addColorStop(0.5, 'rgba(200,210,230,0.05)');
+    fog.addColorStop(1, 'rgba(200,210,230,0)');
+    ctx.fillStyle = fog;
+    ctx.fillRect(fx, 560, 220, 120);
+  }
+}
+
 export function drawScene(ctx, sceneId, t, state) {
   if (sceneId === 'exterior') drawExterior(ctx, t, state);
   else if (sceneId === 'study') drawStudy(ctx, t, state);
@@ -2915,6 +3247,7 @@ export function drawScene(ctx, sceneId, t, state) {
   else if (sceneId === 'lab') drawLab(ctx, t, state);
   else if (sceneId === 'forest') drawForest(ctx, t, state);
   else if (sceneId === 'church') drawChurch(ctx, t, state);
+  else if (sceneId === 'station') drawStation(ctx, t, state);
   else drawFoyer(ctx, t, state);
   // Cinematic grade, over every scene: a whisper of warm light at the centre
   // and a cool shadow at the edges, so the frame reads like a film still.

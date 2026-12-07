@@ -100,6 +100,20 @@ export const CHAPTERS = [
     scenes: ['church'],
     requires: 'ch6',
   },
+  {
+    id: 'ch8',
+    num: 8,
+    title: 'THE RAILWAY STATION',
+    desc: 'Beyond the forest, the morning train waits at Blackwood station — and the station master has kept one last secret since the night of the eclipse.',
+    synopsis: 'Beyond the forest, the morning train waits at Blackwood station. The station master saw Harrow’s men load a sealed crate onto the last train of eclipse night — and he kept the waybill. Open the office, work the signals, and decide: does the truth ride out of Blackwood, or stay in the town that buried it?',
+    location: 'Blackwood Railway Station',
+    npc: 'Elias Bram',
+    puzzles: ['timetable', 'signal'],
+    endings: 2,
+    unlocked: false,
+    scenes: ['station'],
+    requires: 'ch7',
+  },
 ];
 
 export const SAFE_CODE = '1403'; // 14 March — the day she vanished, the month the sky went dark.
@@ -115,6 +129,8 @@ export const FOREST_GATE_CODE = '1831'; // The year the lighthouse was first lit
 export const FALSE_CODE_GATE = '1803'; // Harrow's third lie: the year the house was built, pinned to the gate.
 export const CRYPT_CODE = '1411'; // The day the sun died (14) and the hour it died (11) — from Elena's note on the altar.
 export const FALSE_CODE_CRYPT = '1914'; // Harrow's fourth lie: the year the sky went dark, pinned to the crypt.
+export const TIMETABLE_CODE = '2340'; // 23:40 — the last train of eclipse night, from the departures board and Elena's discharge time.
+export const FALSE_CODE_TIMETABLE = '1147'; // Harrow's fifth lie: the hour the sun died, pinned to the board.
 
 export const ITEMS = {
   letter: {
@@ -252,6 +268,16 @@ export const ITEMS = {
     desc: 'The original deed to the Marsh house and the hill, signed by Elena’s father in 1909 — never Harrow’s, never the council’s. The forged deed in the vault was a copy of this. This is the proof that the house was never his to sell.',
     icon: 'deed',
   },
+  waybill: {
+    name: 'Harrow’s Waybill',
+    desc: 'A railway waybill, stamped and signed: "One crate, sealed, consigned to Councillor Harrow — contents: the Marsh papers, to be burned in the city. Last train, eclipse night, 23:40." The station master kept it for fifteen years.',
+    icon: 'waybill',
+  },
+  ticket: {
+    name: 'A Single Ticket',
+    desc: 'One way, Blackwood to the city. The morning train, platform 1. Valid for one passenger — and one truth.',
+    icon: 'ticket',
+  },
 };
 
 export const DOCUMENTS = {
@@ -346,6 +372,14 @@ export const DOCUMENTS = {
   trueDeedDoc: {
     title: 'The true deed',
     text: '“Deed of transfer: the Marsh house and the hill, from Thomas Marsh to his daughter Elena Marsh, signed 1909, witnessed by the Blackwood council of that year. This deed was never sold, never transferred, and never signed away. The deed in the vault is a copy, forged in 1914.”',
+  },
+  timetableDoc: {
+    title: 'The departures board',
+    text: '“BLACKWOOD — DEPARTURES. Morning train to the city, 07:10, platform 1. Last train, eclipse night, 23:40 — one crate, sealed, consigned to Councillor Harrow. The night the sun died, the last thing to leave Blackwood was Harrow’s crate.” A note is pinned beneath it, in Harrow’s hand: "The office opens at the hour the sun died — 1147."',
+  },
+  waybillDoc: {
+    title: 'Harrow’s waybill',
+    text: '“One crate, sealed, consigned to Councillor Harrow — contents: the Marsh papers, to be burned in the city. Loaded onto the last train of eclipse night, 23:40, by Harrow’s own men. Received: E. Bram, station master.” In the margin, in the station master’s hand: "I kept this. Someone would come for it. Fifteen years."',
   },
 };
 
@@ -634,6 +668,37 @@ export const SCENES = {
         examine: 'hymnboard' },
       { id: 'tower', x: 1080, y: 60, w: 150, h: 140, label: 'The Tower Stair', verb: 'look',
         look: 'The tower stair, spiralling up into the dark. A lantern burns at its top — the light the lighthouse lost.' },
+    ],
+  },
+  station: {
+    name: 'BLACKWOOD — THE RAILWAY STATION',
+    floorY: 600,
+    walkMin: 100,
+    walkMax: 1180,
+    spawnX: 180,
+    ambient: 'station',
+    surface: 'stone',
+    hotspots: [
+      { id: 'timetable', x: 90, y: 150, w: 200, h: 180, label: 'Departures Board', verb: 'look',
+        look: 'A board of painted times, yellowed with age. The last train of eclipse night is still chalked on it — and a note, in a hand I know, is pinned beneath.',
+        examine: 'timetable' },
+      { id: 'office', x: 320, y: 300, w: 140, h: 260, label: 'Station Office', verb: 'puzzle',
+        look: 'The station office, its door set with four brass dials. A note is pinned above them — and through the glass, a desk, a lamp, and a waybill in a drawer.',
+        puzzle: 'timetable' },
+      { id: 'signalbox', x: 560, y: 280, w: 160, h: 240, label: 'The Signal Box', verb: 'puzzle',
+        look: 'Three great levers in a glass box: green, amber, red. The station log, on the wall beside them, says the order the signals ran the night the last train left.',
+        puzzle: 'signal' },
+      { id: 'clock', x: 620, y: 90, w: 90, h: 90, label: 'Station Clock', verb: 'look',
+        look: 'The station clock, its hands stopped at 23:40 — the hour the last train left, the night the sun died. Someone stopped it on purpose, so the hour would never be forgotten.' },
+      { id: 'lamp', x: 700, y: 140, w: 60, h: 160, label: 'Platform Lamp', verb: 'look',
+        look: 'A platform lamp, burning low and steady. Its light falls on the signal box, and on the station master’s log.' },
+      { id: 'bram', x: 820, y: 330, w: 90, h: 270, label: 'Elias Bram', verb: 'talk',
+        look: 'An old man in a station master’s uniform, cap in his hand, standing by the signal box as if he has stood there for thirty years. He has been watching the platform since I came in.',
+        talk: 'bram-intro', npc: true },
+      { id: 'bench', x: 420, y: 480, w: 180, h: 80, label: 'Waiting Bench', verb: 'look',
+        look: 'A wooden bench, worn smooth by thirty years of waiting passengers. Someone left a newspaper on it — yesterday’s, folded to the railway page.' },
+      { id: 'train', x: 980, y: 200, w: 250, h: 280, label: 'The Morning Train', verb: 'look',
+        look: 'The morning train, standing at platform 1, steam curling from its engine in the cold air. It leaves at 07:10 — for the city, and for everything beyond Blackwood.' },
     ],
   },
 };
@@ -1271,6 +1336,110 @@ export const DIALOG = {
       { text: '“I should keep looking.”', next: null },
     ],
   },
+  'bram-intro': {
+    speaker: 'Elias Bram',
+    lines: [
+      'The station is closed, Mr. Vale. It has been closed since the night of the eclipse — I only keep the lamps lit for the morning train.',
+      '...You are the Vale boy. The one the Gazette wrote about this morning. Or the one it did not write about — either way, I know why you are here, and I have been waiting for you for fifteen years.',
+    ],
+    choices: [
+      { text: 'Show him the true deed.', next: 'bram-trust', need: 'trueDeed', set: { metBram: true, bramTrusts: true } },
+      { text: '“You knew Elena Marsh?”', next: 'bram-elena', set: { metBram: true } },
+      { text: '“I only need the last train.”', next: 'bram-refuse', set: { metBram: true } },
+    ],
+  },
+  'bram-elena': {
+    speaker: 'Elias Bram',
+    lines: [
+      'Elena Marsh. She never rode my trains — but her name rode them, in a sealed crate, the night of the eclipse. Harrow’s men loaded it onto the last train, 23:40, and I wrote the waybill with my own hand.',
+      'I have kept that waybill for fifteen years, Mr. Vale. The office door is locked, and the signals are mine to work — but I do not open either of them for strangers.',
+    ],
+    choices: [
+      { text: 'Show him the true deed.', next: 'bram-trust', need: 'trueDeed', set: { bramTrusts: true } },
+      { text: '“The office — what opens it?”', next: 'bram-office' },
+      { text: '“I should keep looking.”', next: null },
+    ],
+  },
+  'bram-refuse': {
+    speaker: 'Elias Bram',
+    lines: [
+      'The last train is mine, young man — and it does not answer to strangers, or to haste.',
+      'Elena trusted me with her name, in a way. If you are truly her friend, prove it. Show me something of hers — something only the house would have kept.',
+    ],
+    choices: [
+      { text: 'Show him the true deed.', next: 'bram-trust', need: 'trueDeed', set: { bramTrusts: true } },
+      { text: '“You knew Elena?”', next: 'bram-elena' },
+      { text: '“I should keep looking.”', next: null },
+    ],
+  },
+  'bram-trust': {
+    speaker: 'Elias Bram',
+    lines: [
+      '...The true deed. Her father’s own hand, 1909. Then you are not one of Harrow’s men — you are hers.',
+      'The office is yours, Mr. Vale. The departures board gives the number — but read it like a station master, not like a councillor. And the signal box answers to the order the signals ran the night the last train left.',
+    ],
+    choices: [
+      { text: '“The office — what opens it?”', next: 'bram-office' },
+      { text: '“The signals — what order?”', next: 'bram-signals' },
+      { text: '“Thank you, Mr. Bram.”', next: null },
+    ],
+  },
+  'bram-office': {
+    speaker: 'Elias Bram',
+    lines: [
+      'The office door opens for the hour the last train left, on eclipse night. The departures board says it — and the clock above the platform stopped at the same hour, so the town would never forget it.',
+      'There is a note pinned to the board — Harrow’s hand, I believe — claiming the hour the sun died. Ask yourself which of them ever told the truth.',
+    ],
+    choices: [
+      { text: '“23:40. The last train.”', next: null, set: { bramToldOffice: true } },
+      { text: '“The signals?”', next: 'bram-signals' },
+      { text: '“I should keep looking.”', next: null },
+    ],
+  },
+  'bram-signals': {
+    speaker: 'Elias Bram',
+    lines: [
+      'In the signal box stand three levers: green, amber, red. The night the last train left, they ran in the order the train left by — first green, then amber, then red.',
+      'My log, on the wall beside the box, says the same. Work them in that order, and the platform gate will open — and the morning train will be yours.',
+    ],
+    choices: [
+      { text: '“Green, amber, red.”', next: null, set: { bramToldSignals: true } },
+      { text: '“I should keep looking.”', next: null },
+    ],
+  },
+  'bram-station': {
+    speaker: 'Elias Bram',
+    lines: [
+      'You read this station like she did, Mr. Vale. The board, the clock, the signals — all of it.',
+      'The office holds the waybill, and the signal box holds the train. Finish it — and when you do, come back and tell me what you chose. I have waited fifteen years to hear it.',
+    ],
+    choices: [
+      { text: '“The office, then.”', next: null },
+      { text: '“The signals, then.”', next: null },
+    ],
+  },
+  'bram-final': {
+    speaker: 'Elias Bram',
+    lines: [
+      'So. The waybill — Harrow’s own crate, the Marsh papers, to be burned in the city. And a ticket for the morning train.',
+      'Fifteen years I kept this station, Mr. Vale — and now you will decide what leaves Blackwood on it. Take the waybill to the city, and the whole country reads the truth. Leave it with me, and Blackwood tells it slowly, in its own time. Choose — and live with it, as I have.',
+    ],
+    choices: [
+      { text: '“Take the waybill. Board the train. The truth rides out.” [THE LAST TRAIN ending]', next: 'ending-departure', set: { bramFinalDone: true, ch8Choice: 'departure' } },
+      { text: '“Leave the waybill with Bram. Stay in Blackwood.” [THE STATION KEEPER ending]', next: 'ending-stay', set: { bramFinalDone: true, ch8Choice: 'stay' } },
+    ],
+  },
+  'bram-final-alone': {
+    speaker: 'Elias Bram',
+    lines: [
+      'So. The waybill — Harrow’s own crate, the Marsh papers, to be burned in the city. And a ticket for the morning train.',
+      'Elena stays hidden a little longer, Mr. Vale — and that is your choice to carry, not mine. But this waybill is yours now. Take it to the city, and the whole country reads the truth. Leave it with me, and Blackwood tells it slowly, in its own time. Choose.',
+    ],
+    choices: [
+      { text: '“Take the waybill. Board the train. The truth rides out.” [THE LAST TRAIN ending]', next: 'ending-departure', set: { bramFinalDone: true, ch8Choice: 'departure' } },
+      { text: '“Leave the waybill with Bram. Stay in Blackwood.” [THE STATION KEEPER ending]', next: 'ending-stay', set: { bramFinalDone: true, ch8Choice: 'stay' } },
+    ],
+  },
 };
 
 export const ENDINGS = {
@@ -1317,12 +1486,22 @@ export const ENDINGS = {
   reunion: {
     title: 'REUNION',
     text: 'Adrian takes Elena’s hand, and they walk out of the church into the morning — into a town that knows her name again, into a house that is hers again, into a life that waited fifteen years to begin. The eclipse is over. The sun is back.',
-    hook: 'The story of Blackwood is complete. Seven chapters, one truth — and Elena Marsh, home at last. A railway station waits beyond the forest — but that is another story.',
+    hook: 'But the morning train waits beyond the forest — and the station master has kept one last secret since eclipse night. Chapter 8 — The Railway Station.',
   },
   lettinggo: {
     title: 'LETTING GO',
     text: 'Adrian lets her go — she stays hidden a little longer, safe, until the town is ready. He keeps her secret, and walks back through the forest alone, carrying the true deed. Some truths are worth waiting for. Hers is one of them.',
-    hook: 'The story of Blackwood is complete. Seven chapters, one truth — and Elena Marsh, alive, waits for the day the town is ready. A railway station waits beyond the forest — but that is another story.',
+    hook: 'But the morning train waits beyond the forest — and the station master has kept one last secret since eclipse night. Chapter 8 — The Railway Station.',
+  },
+  departure: {
+    title: 'THE LAST TRAIN',
+    text: 'Adrian takes the waybill and the ticket, and boards the morning train as it pulls out of Blackwood — the Marsh papers riding with him, out of the town that tried to burn them. By evening, the city papers print what Blackwood buried for fifteen years. Harrow’s crate never reaches its fire. And somewhere beyond the forest, Elena Marsh is free — because the truth finally left town.',
+    hook: 'The story of Blackwood is complete. Eight chapters, one truth — and a train that carried it out into the morning.',
+  },
+  stay: {
+    title: 'THE STATION KEEPER',
+    text: 'Adrian leaves the waybill with Elias Bram, and stays in Blackwood. The truth stays in the town — told slowly, in the station master’s own time, to whoever is ready to hear it. The morning train leaves without him, and the platform is quiet again. Some truths are worth waiting for. Blackwood’s is one of them.',
+    hook: 'The story of Blackwood is complete. Eight chapters, one truth — and a station master who kept it for fifteen years, and will keep it still.',
   },
 };
 
@@ -1356,6 +1535,8 @@ export const CLUES = {
   cryptNote: { title: 'Elena’s note on the altar', text: 'The crypt opens for the day the sun died and the hour it died: the fourteenth, and the eleventh hour. Harrow’s 1914 is a lie — the year is never the answer here.' },
   hymnBoard: { title: 'The hymn board', text: 'The bell answers in threes: long, short, long — the rhythm of the eclipse: dark, light, dark. Ring it true, and the tower light will burn again.' },
   trueDeed: { title: 'The true deed', text: 'The original deed to the Marsh house and the hill, signed by Elena’s father in 1909. The deed in the vault was a copy, forged the day after she "died". The house was never Harrow’s to sell.' },
+  timetable: { title: 'The departures board', text: 'The last train of eclipse night left at 23:40 — one crate, sealed, consigned to Harrow. The station clock stopped at the same hour, so the town would never forget it.' },
+  waybill: { title: 'Harrow’s waybill', text: 'One crate, sealed — contents: the Marsh papers, to be burned in the city. Loaded onto the last train of eclipse night, 23:40. The station master kept it for fifteen years.' },
 };
 
 export const BOARD_LINKS = [
@@ -1379,4 +1560,6 @@ export const BOARD_LINKS = [
   { a: 'cryptNote', b: 'watch', text: 'The note on the altar says the crypt opens for the day the sun died and the hour it died. The watch stopped at 11:47, on the 14th of March. Four numbers: 1411.' },
   { a: 'trueDeed', b: 'deed', text: 'The true deed is signed by Elena’s father in 1909. The deed in the vault is a copy, forged the day after she "died" — the proof that the house was never Harrow’s.' },
   { a: 'elenaLantern', b: 'elenaFinal', text: 'Her final letter said she waits where the eclipse ends — at the old lighthouse, where the sun comes back. Her lantern, left burning in the clearing, points to the church instead: the east window catches the first sun.' },
+  { a: 'timetable', b: 'medicalFile', text: 'The departures board says the last train left at 23:40 on eclipse night. The medical file says Elena was discharged at 23:40 that same night — the hour the last train left, and the hour she was taken below.' },
+  { a: 'waybill', b: 'gazette1914', text: 'The waybill says Harrow’s crate held the Marsh papers, to be burned in the city. The Gazette proves he sealed the house before Elena was even missing — the crate was the rest of the proof, leaving town on the last train.' },
 ];

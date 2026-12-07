@@ -2,7 +2,7 @@
 // that changes with the speaker's mood, and choices that set story flags —
 // the NPC remembers what the player did, because the script reads the flags back.
 import { DIALOG } from './story.js';
-import { drawSilasPortrait, drawVanePortrait, drawAldousPortrait, drawAgnesPortrait, drawHarrowPortrait, drawWardenPortrait, drawElenaPortrait, drawPortraitFace } from './art.js';
+import { drawSilasPortrait, drawVanePortrait, drawAldousPortrait, drawAgnesPortrait, drawHarrowPortrait, drawWardenPortrait, drawElenaPortrait, drawStationmasterPortrait, drawPortraitFace } from './art.js';
 
 export class Dialogue {
   constructor(game) {
@@ -66,6 +66,8 @@ export class Dialogue {
       drawWardenPortrait(cv);
     } else if (speaker === 'Elena Marsh') {
       drawElenaPortrait(cv);
+    } else if (speaker === 'Elias Bram') {
+      drawStationmasterPortrait(cv);
     } else {
       ctx.save();
       ctx.translate(46, 46);

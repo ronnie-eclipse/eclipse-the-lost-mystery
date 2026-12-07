@@ -213,6 +213,27 @@ export function stageShot(game, name) {
     game.enterScene('church', true);
     return;
   }
+  if (name === 'station') {
+    // Chapter 8 staging (verification only — not one of the four dossier shots):
+    // Blackwood station at dawn, the morning train at platform 1, Bram by
+    // the signal box, the office open, the signals worked, the gate open.
+    s.chapter = 'ch8';
+    s.scene = 'station';
+    s.flags.metBram = true;
+    s.flags.bramIntroDone = true;
+    s.flags.bramTrusts = true;
+    s.flags.officeOpen = true;
+    s.puzzles.timetable = true;
+    s.flags.signalDone = true;
+    s.puzzles.signal = true;
+    give(game, ['letter', 'photograph', 'watch', 'journal', 'gazette1914', 'harrowLetter', 'hospitalLedger', 'experimentLog', 'elenaFinal', 'ribbon', 'elenaLantern', 'trueDeed', 'waybill', 'ticket']);
+    s.clues = ['letter', 'photo', 'card', 'gazette1914', 'harrow', 'ledger', 'elenaFinal', 'wardenLog', 'ribbon', 'elenaLantern', 'elenaNote', 'cryptNote', 'hymnBoard', 'trueDeed', 'timetable', 'waybill'];
+    s.visited = ['exterior', 'foyer', 'study', 'library', 'observatory', 'hospital', 'lab', 'forest', 'church', 'station'];
+    game.player.x = 420;
+    game.player.facing = 1;
+    game.enterScene('station', true);
+    return;
+  }
   if (name === 'ending') {
     s.scene = 'study';
     s.flags.hasKey = true;
@@ -232,7 +253,7 @@ export function stageShot(game, name) {
     return;
   }
   // Default: cover — the opening chapter selection over the foyer: Adrian at
-  // the left, the portrait as the focal point, the seven chapter cards on top,
+  // the left, the portrait as the focal point, the eight chapter cards on top,
   // a dialogue line open, and the inventory strip with two named objects.
   // The Chapter 1 story card is open on top of it all, so the shot proves
   // the cover is clickable and informative — and it sits below the portrait's

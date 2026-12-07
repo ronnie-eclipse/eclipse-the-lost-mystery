@@ -141,6 +141,21 @@ export const HINTS = {
     ['The hymn board', 'The hymn board beside the bell: long, short, long — the rhythm of the eclipse: dark, light, dark.'],
     ['Long, short, long', 'Pull the rope in order: long, short, long.'],
   ],
+  bram: [
+    ['The station master', 'Elias Bram has kept this station for thirty years — and one secret for fifteen. He does not open the office for strangers.'],
+    ['Proof', 'He wants proof you are Elena’s friend — something only the house would have kept. The true deed from the crypt.'],
+    ['Show him', 'Click Bram and choose "Show him the true deed" — or use the deed on him. He will trust you then.'],
+  ],
+  timetable: [
+    ['Four dials', 'The office door wants four numbers — the hour the last train left, on eclipse night.'],
+    ['The board', 'The departures board says it — and the station clock stopped at the same hour, so the town would never forget it.'],
+    ['2340', 'The combination is 2340 — 23:40, the last train. Harrow’s 1147, pinned beneath the board, is his fifth lie.'],
+  ],
+  signal: [
+    ['Three levers', 'The signal box wants three levers, in the order the signals ran the night the last train left.'],
+    ['The log', 'The station master’s log, on the wall beside the box: green first, then amber, then red — the order the train left by.'],
+    ['Green, amber, red', 'Work the levers in order: green, amber, red.'],
+  ],
 };
 
 export class HintSystem {
@@ -180,6 +195,9 @@ export class HintSystem {
     if (s.scene === 'church' && !f.elenaTrusts) return 'elena';
     if (s.scene === 'church' && !s.puzzles.crypt) return 'crypt';
     if (s.scene === 'church' && !s.puzzles.bell) return 'bell';
+    if (s.scene === 'station' && !f.bramTrusts) return 'bram';
+    if (s.scene === 'station' && !s.puzzles.timetable) return 'timetable';
+    if (s.scene === 'station' && !s.puzzles.signal) return 'signal';
     return null;
   }
 

@@ -2,7 +2,7 @@
 // documents and a photograph), the eclipse-symbol inner compartment, and the
 // Chapter 2 newspaper archive (four digits from the hour the sun died).
 // Every puzzle is solvable from clues in the story; wrong answers teach, never punish.
-import { SAFE_CODE, INNER_SYMBOL, ARCHIVE_CODE, OBSERVATORY_CODE, FALSE_CODE, HOSPITAL_CODE, FALSE_CODE_HOSPITAL, VAULT_CODE, FALSE_CODE_VAULT, FOREST_GATE_CODE, FALSE_CODE_GATE, CRYPT_CODE, FALSE_CODE_CRYPT } from './story.js';
+import { SAFE_CODE, INNER_SYMBOL, ARCHIVE_CODE, OBSERVATORY_CODE, FALSE_CODE, HOSPITAL_CODE, FALSE_CODE_HOSPITAL, VAULT_CODE, FALSE_CODE_VAULT, FOREST_GATE_CODE, FALSE_CODE_GATE, CRYPT_CODE, FALSE_CODE_CRYPT, TIMETABLE_CODE, FALSE_CODE_TIMETABLE } from './story.js';
 
 export class Puzzles {
   constructor(game) {
@@ -34,6 +34,8 @@ export class Puzzles {
     else if (kind === 'gate') this.renderGate();
     else if (kind === 'crypt') this.renderCrypt();
     else if (kind === 'bell') this.renderBell();
+    else if (kind === 'timetable') this.renderTimetable();
+    else if (kind === 'signal') this.renderSignal();
   }
 
   close() {
@@ -361,6 +363,64 @@ export class Puzzles {
         }, 1100);
       },
       wrongMsg: 'The bell tolls flat and wrong, and the tower stays dark. That is not the rhythm of the eclipse — start again, and read the hymn board.',
+    });
+  }
+
+  // The Station Office (Chapter 8): four dials. The departures board gives
+  // the hour the last train left — 23:40, on eclipse night. Harrow's planted
+  // 1147 (the hour the sun died) lies.
+  renderTimetable() {
+    this.renderDials({
+      title: 'THE STATION OFFICE — FOUR DIALS',
+      note: 'Four brass dials on the office door. The departures board says when the last train left on eclipse night — and the station clock stopped at the same hour, so the town would never forget it.',
+      code: TIMETABLE_CODE,
+      tryLabel: 'TRY THE COMBINATION',
+      onSolve: () => {
+        this.game.state.puzzles.timetable = true;
+        this.game.state.flags.officeOpen = true;
+        this.setMessage('The door swings open. Inside, on the station master’s desk: a waybill, stamped and signed — and a single ticket for the morning train.');
+        this.game.inventory.add('waybill');
+        this.game.inventory.add('ticket');
+        this.game.addClue('waybill');
+        this.game.showDocument('waybillDoc');
+        this.game.save.autosave();
+        setTimeout(() => { this.close(); }, 1600);
+      },
+      wrongNone: 'Nothing moves. The dials feel wrong — this is not the hour the last train left.',
+      wrongSome: (n) => `Nothing moves — but ${n} of the four dials feel right. The hour is close.`,
+      wrongSpecial: (code) => {
+        if (code === FALSE_CODE_TIMETABLE) return 'Nothing — and the note is signed H. Harrow. The hour the sun died, again. His numbers lie, like everything else he wrote.';
+        return null;
+      },
+    });
+  }
+
+  // The Signal Box (Chapter 8): three levers, worked in the order the
+  // signals ran the night the last train left — green, amber, red. The
+  // station master's log gives the order.
+  renderSignal() {
+    this.renderSequence({
+      title: 'THE SIGNAL BOX — THREE LEVERS, IN ORDER',
+      note: 'Three great levers: green, amber, red. The station master’s log says the order the signals ran the night the last train left — first green, then amber, then red.',
+      options: [
+        { id: 'green', glyph: '🟢', label: 'Green' },
+        { id: 'amber', glyph: '🟡', label: 'Amber' },
+        { id: 'red', glyph: '🔴', label: 'Red' },
+        { id: 'white', glyph: '⚪', label: 'White' },
+      ],
+      answer: ['green', 'amber', 'red'],
+      onSolve: () => {
+        this.game.state.puzzles.signal = true;
+        this.game.state.flags.signalDone = true;
+        this.setMessage('Green — amber — red. The levers fall, one by one, and down the platform the gate swings open — and the morning train, waiting at platform 1, answers with a long breath of steam.');
+        this.game.audio.chime();
+        this.game.save.autosave();
+        setTimeout(() => {
+          this.close();
+          this.game.startStationFinale();
+        }, 1100);
+      },
+      wrongMsg: 'The levers jam and fall back. That is not the order the signals ran — start again, and read the station master’s log.',
     });
   }
 
