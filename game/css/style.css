@@ -1,0 +1,337 @@
+@font-face {
+  font-family: 'Cinzel';
+  src: url('../fonts/Cinzel.ttf') format('truetype');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../fonts/CormorantGaramond.ttf') format('truetype');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('../fonts/CormorantGaramond-Italic.ttf') format('truetype');
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: #07070a; overflow: hidden; }
+body {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #e8ddc8;
+  -webkit-user-select: none; user-select: none;
+}
+.hidden { display: none !important; }
+
+#stage {
+  position: relative;
+  width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 40%, #101018 0%, #050508 70%);
+}
+#game {
+  width: min(100vw, 177.78vh);
+  height: min(100vh, 56.25vw);
+  display: block;
+  box-shadow: 0 0 80px rgba(0,0,0,.9), 0 0 0 1px #1c1a22;
+  cursor: crosshair;
+}
+#game.cursor-look { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%23e8ddc8' stroke-width='2'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23e8ddc8'/%3E%3C/svg%3E") 14 14, crosshair; }
+#game.cursor-use { cursor: pointer; }
+#game.cursor-take { cursor: grab; }
+#game.cursor-talk { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M4 6h20v12H14l-6 5v-5H4z' fill='none' stroke='%23e8ddc8' stroke-width='2'/%3E%3C/svg%3E") 14 14, pointer; }
+#game.cursor-exit { cursor: e-resize; }
+#game.cursor-walk { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='4' fill='%23e8ddc8'/%3E%3Ccircle cx='14' cy='14' r='10' fill='none' stroke='%23e8ddc8' stroke-width='1.5'/%3E%3C/svg%3E") 14 14, crosshair; }
+
+button {
+  font-family: 'Cinzel', serif;
+  background: rgba(20, 17, 26, .85);
+  color: #d8c9a3;
+  border: 1px solid #6b5b3e;
+  padding: 7px 14px;
+  font-size: 12px;
+  letter-spacing: .14em;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+button:hover { background: #3a2f1e; color: #ffeec2; border-color: #c9a86a; }
+button:disabled { opacity: .4; cursor: default; }
+
+/* ---- top bar ---- */
+#topbar {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; gap: 18px;
+  padding: 10px 18px;
+  background: linear-gradient(to bottom, rgba(0,0,0,.75), rgba(0,0,0,0));
+  pointer-events: none; z-index: 5;
+}
+#location-name { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .22em; color: #e8ddc8; }
+#chapter-name { font-size: 15px; font-style: italic; color: #b8a888; letter-spacing: .08em; }
+#top-buttons { margin-left: auto; display: flex; gap: 8px; pointer-events: auto; }
+
+/* ---- hotspot label ---- */
+#hotspot-label {
+  position: absolute; z-index: 6; pointer-events: none;
+  font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .12em;
+  color: #ffeec2; background: rgba(8, 6, 12, .82);
+  border: 1px solid #6b5b3e; padding: 5px 10px;
+  transform: translate(-50%, -130%);
+  white-space: nowrap; display: none;
+  text-shadow: 0 1px 2px #000;
+}
+#narrator {
+  position: absolute; left: 50%; top: 12%; transform: translateX(-50%);
+  max-width: 760px; text-align: center; z-index: 6; pointer-events: none;
+  font-size: 21px; font-style: italic; color: #f2e9d2;
+  text-shadow: 0 2px 8px #000, 0 0 22px rgba(0,0,0,.9);
+  line-height: 1.35; display: none;
+}
+
+/* ---- cover chapter select (staged cover shot) ---- */
+#cover-chapters {
+  position: absolute; top: 38px; left: 50%; transform: translateX(-50%);
+  z-index: 6; pointer-events: none; width: min(1120px, 92%);
+  text-align: center;
+}
+#cover-chapters-title {
+  display: inline-block;
+  font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: .34em;
+  color: #c9a86a; margin-bottom: 6px; text-shadow: 0 2px 6px #000;
+  background: rgba(10, 8, 12, .55); padding: 3px 12px; border: 1px solid #4a3d28;
+}
+#cover-chapters-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.cover-card {
+  flex: 1 1 22%; max-width: 270px; min-width: 200px; text-align: left; padding: 5px 8px;
+  background: rgba(10, 8, 12, .72);
+  border: 1px solid #c9a86a;
+  box-shadow: 0 8px 30px rgba(0,0,0,.7);
+  cursor: pointer; pointer-events: auto;
+}
+.cover-card:hover { border-color: #ffd97a; }
+.cover-card.locked { opacity: .62; border-color: #6b5b3e; cursor: pointer; }
+.cover-card .cc-num { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: .2em; color: #c9a86a; }
+.cover-card .cc-title { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: .04em; color: #f0e6cf; margin: 2px 0; white-space: nowrap; }
+.cover-card .cc-state { font-family: 'Cinzel', serif; font-size: 9px; color: #ffd97a; letter-spacing: .1em; white-space: nowrap; }
+/* The portrait of Elena on the cover is clickable: it opens her story card.
+   Positioned over the painted portrait (canvas 520,130,240,300 at 1280x720),
+   relative to the cover overlay (top 64px, width min(1120px, 92%)). */
+#elena-info-btn {
+  position: absolute; left: 39.3%; top: 66px; width: 21.4%; height: 300px;
+  background: transparent; border: none; padding: 0; cursor: pointer; pointer-events: auto;
+}
+#elena-info-btn:hover { box-shadow: inset 0 0 0 2px rgba(255,217,122,.4); }
+
+/* ---- chapter info panel ---- */
+#chapter-info-backdrop { position: absolute; inset: 0; z-index: 25; background: transparent; }
+#chapter-info {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(660px, 88%); z-index: 26;
+  background: linear-gradient(180deg, rgba(14,12,20,.97), rgba(8,6,12,.98));
+  border: 1px solid #6b5b3e; box-shadow: 0 20px 60px rgba(0,0,0,.9);
+  padding: 18px 22px;
+}
+/* Cover shot only: the dialogue is shortened (no speaker portrait, closer to
+   the bottom) so its line still reads below the open chapter card. */
+.shot-cover #dialogue { bottom: 84px; padding: 10px 14px; }
+.shot-cover #speaker-portrait { display: none; }
+.shot-cover #dialogue-text { min-height: 0; }
+.shot-cover #dialogue-next { margin-top: 6px; }
+/* Cover shot only: the chapter card is narrower and sits below the portrait's
+   face (top 300px), so Elena's face stays visible and the card rows and the
+   dialogue stay clear. The progress line is hidden here — the synopsis and
+   BEGIN are what the shot must prove. */
+.shot-cover #chapter-info {
+  top: 315px; transform: translateX(-50%);
+  width: min(520px, 42%);
+  padding: 10px 16px;
+}
+.shot-cover #chapter-info-title { font-size: 20px; }
+.shot-cover #chapter-info-text { font-size: 15px; }
+.shot-cover #chapter-info-progress { display: none; }
+.shot-cover #chapter-info-buttons { margin-top: 10px; }
+#chapter-info-kicker { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: .24em; color: #c9a86a; }
+#chapter-info-title { font-family: 'Cinzel', serif; font-size: 22px; letter-spacing: .12em; color: #ffeec2; margin: 6px 0; }
+#chapter-info-meta { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: .1em; color: #b8a888; margin-bottom: 10px; }
+#chapter-info-text { font-size: 19px; line-height: 1.45; font-style: italic; color: #e8ddc8; }
+#chapter-info-progress { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .1em; color: #ffd97a; margin-top: 12px; }
+#chapter-info-buttons { display: flex; gap: 10px; margin-top: 14px; }
+#chapter-info-begin { background: #4a3a20; color: #ffeec2; border-color: #c9a86a; }
+
+/* ---- dialogue ---- */
+#dialogue {
+  position: absolute; left: 50%; bottom: 118px; transform: translateX(-50%);
+  width: min(880px, 86%);
+  display: flex; gap: 14px; z-index: 8;
+  background: linear-gradient(180deg, rgba(12,10,18,.94), rgba(8,6,12,.96));
+  border: 1px solid #6b5b3e;
+  box-shadow: 0 10px 40px rgba(0,0,0,.8), inset 0 0 40px rgba(60,45,20,.25);
+  padding: 14px 16px;
+}
+#speaker-portrait { width: 92px; height: 92px; flex: none; border: 1px solid #6b5b3e; background: #14101c; }
+#speaker-portrait canvas { width: 100%; height: 100%; display: block; }
+#dialogue-body { flex: 1; min-width: 0; }
+#speaker-name { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .2em; color: #c9a86a; margin-bottom: 5px; }
+#dialogue-text { font-size: 20px; line-height: 1.4; color: #f0e6cf; min-height: 56px; }
+#dialogue-choices { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+#dialogue-choices button {
+  text-align: left; font-family: 'Cormorant Garamond', serif; font-size: 18px;
+  letter-spacing: .02em; padding: 6px 12px; color: #e8ddc8;
+  background: rgba(40,32,20,.6);
+}
+#dialogue-choices button:hover { background: #4a3a20; color: #ffeec2; }
+#dialogue-next { margin-top: 10px; }
+
+/* ---- inventory ---- */
+#inventory-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 7;
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 16px 10px;
+  background: linear-gradient(to top, rgba(5,4,8,.95) 55%, rgba(5,4,8,0));
+}
+#inventory-label { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .2em; color: #9a8a68; white-space: nowrap; }
+#inventory-slots { display: flex; gap: 8px; flex: 1; min-width: 0; min-height: 64px; overflow-x: auto; scrollbar-width: thin; }
+.inv-slot {
+  width: 64px; height: 64px; flex: none;
+  border: 1px solid #4a3d28; background: rgba(16,13,22,.9);
+  position: relative; cursor: pointer;
+  transition: border-color .15s, box-shadow .15s;
+}
+.inv-slot:hover { border-color: #c9a86a; }
+.inv-slot.selected { border-color: #ffd97a; box-shadow: 0 0 14px rgba(255,217,122,.45); }
+.inv-slot canvas { width: 100%; height: 100%; display: block; }
+.inv-slot .inv-name {
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  font-size: 10px; text-align: center; color: #d8c9a3;
+  background: rgba(0,0,0,.7); padding: 1px 2px; line-height: 1.15;
+  font-family: 'Cinzel', serif; letter-spacing: .03em;
+}
+.inv-slot.empty { opacity: .35; cursor: default; }
+#inventory-hint { font-size: 14px; font-style: italic; color: #8a7c5e; max-width: 300px; text-align: right; line-height: 1.3; }
+
+/* ---- panels ---- */
+#item-detail, #journal-panel, #puzzle-panel, #save-panel {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(680px, 88%); z-index: 12;
+  background: linear-gradient(180deg, rgba(14,12,20,.97), rgba(8,6,12,.98));
+  border: 1px solid #6b5b3e; box-shadow: 0 20px 60px rgba(0,0,0,.9);
+  padding: 20px 24px;
+}
+.panel-title { font-family: 'Cinzel', serif; font-size: 17px; letter-spacing: .24em; color: #c9a86a; margin-bottom: 12px; }
+#item-detail-name { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: .14em; color: #ffeec2; margin-bottom: 8px; }
+#item-detail-text, #journal-content { font-size: 19px; line-height: 1.5; color: #e8ddc8; }
+#journal-content { max-height: 46vh; overflow-y: auto; padding-right: 8px; }
+#journal-content h3 { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .18em; color: #c9a86a; margin: 14px 0 6px; }
+#journal-content p { margin-bottom: 8px; }
+#journal-content .clue-new { color: #ffd97a; }
+#journal-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+#journal-tabs button.active { background: #3a2f1e; color: #ffeec2; }
+.board-node {
+  border: 1px solid #6b5b3e; padding: 8px 10px; margin-bottom: 8px; cursor: pointer;
+  background: rgba(30,24,16,.5);
+}
+.board-node:hover { border-color: #c9a86a; }
+.board-node.linked { border-color: #ffd97a; background: rgba(60,45,20,.55); }
+.board-node .board-link { color: #ffd97a; font-style: italic; margin-top: 4px; }
+#journal-panel button#journal-close, #puzzle-close, #save-close, #item-detail-close { margin-top: 14px; }
+
+/* ---- puzzle: safe dial ---- */
+.safe-dial-row { display: flex; justify-content: center; gap: 12px; margin: 16px 0 8px; }
+.safe-digit {
+  width: 64px; height: 84px; text-align: center;
+  font-family: 'Cinzel', serif; font-size: 44px; color: #ffeec2;
+  background: #17121f; border: 1px solid #6b5b3e; cursor: pointer;
+}
+.safe-digit:hover { border-color: #ffd97a; }
+#puzzle-message { text-align: center; font-style: italic; font-size: 18px; color: #c9a86a; min-height: 26px; margin-top: 8px; }
+.symbol-row { display: flex; justify-content: center; gap: 14px; margin: 14px 0; }
+.symbol-btn {
+  width: 84px; height: 84px; font-size: 40px; line-height: 1;
+  background: #17121f; border: 1px solid #6b5b3e; color: #e8ddc8;
+}
+.symbol-btn:hover { border-color: #ffd97a; color: #ffd97a; }
+
+/* ---- hint toast ---- */
+#hint-toast {
+  position: absolute; left: 50%; top: 22%; transform: translateX(-50%);
+  max-width: 620px; z-index: 11; text-align: center; pointer-events: none;
+  background: rgba(10,8,14,.94); border: 1px solid #c9a86a;
+  padding: 14px 20px; font-size: 19px; font-style: italic; line-height: 1.45;
+  box-shadow: 0 10px 40px rgba(0,0,0,.8);
+}
+#hint-toast b { color: #ffd97a; font-style: normal; font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: .18em; display: block; margin-bottom: 6px; }
+
+/* ---- save slots ---- */
+#save-slots { display: flex; flex-direction: column; gap: 8px; }
+.save-slot {
+  display: flex; justify-content: space-between; align-items: center;
+  border: 1px solid #4a3d28; padding: 10px 12px; background: rgba(20,16,26,.7);
+}
+.save-slot .slot-info { font-size: 17px; }
+.save-slot .slot-info small { color: #9a8a68; display: block; font-size: 14px; }
+
+/* ---- title screen ---- */
+#title-screen {
+  position: absolute; inset: 0; z-index: 20;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 30%, rgba(20,16,30,.25), rgba(4,4,8,.88) 75%),
+    linear-gradient(180deg, #0a0a14 0%, #12101e 45%, #0a0810 100%);
+  text-align: center; padding: 20px;
+}
+#title-eclipse {
+  width: 150px; height: 150px; border-radius: 50%; margin-bottom: 8px;
+  background: radial-gradient(circle at 38% 38%, #f4ead2 0%, #d8c9a3 42%, #8a7c5e 58%, #0a0a12 62%, #0a0a12 100%);
+  box-shadow: 0 0 60px rgba(216,201,163,.35), 0 0 140px rgba(120,100,60,.25);
+}
+#title-screen h1 {
+  font-family: 'Cinzel', serif; font-weight: 700; font-size: 64px; letter-spacing: .3em;
+  color: #f0e6cf; text-shadow: 0 0 30px rgba(216,201,163,.4); margin-left: .3em;
+}
+#title-screen h2 {
+  font-family: 'Cinzel', serif; font-weight: 400; font-size: 21px; letter-spacing: .52em;
+  color: #c9a86a; margin: 4px 0 14px .52em;
+}
+#title-tagline { font-size: 21px; font-style: italic; line-height: 1.5; color: #cfc2a4; }
+#title-buttons { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; justify-content: center; }
+#title-buttons button { padding: 12px 26px; font-size: 14px; }
+#btn-begin { background: #4a3a20; color: #ffeec2; border-color: #c9a86a; }
+#title-foot { margin-top: 22px; font-size: 15px; color: #7a6c50; letter-spacing: .08em; }
+#how-panel { margin-top: 16px; max-width: 640px; font-size: 17px; line-height: 1.6; text-align: left; color: #cfc2a4; border: 1px solid #4a3d28; padding: 14px 18px; background: rgba(10,8,14,.8); }
+#chapter-select { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.chapter-card {
+  width: 250px; text-align: left; padding: 12px 14px;
+  border: 1px solid #4a3d28; background: rgba(16,13,22,.85); cursor: pointer;
+}
+.chapter-card:hover { border-color: #c9a86a; }
+.chapter-card.locked { opacity: .45; cursor: pointer; }
+.chapter-card .ch-num { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: .2em; color: #c9a86a; }
+.chapter-card .ch-title { font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: .1em; color: #f0e6cf; margin: 4px 0; }
+.chapter-card .ch-desc { font-size: 15px; font-style: italic; color: #9a8a68; line-height: 1.35; }
+.chapter-card .ch-state { font-size: 13px; color: #ffd97a; margin-top: 6px; letter-spacing: .1em; }
+
+/* ---- ending screen ---- */
+#ending-screen {
+  position: absolute; inset: 0; z-index: 20;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 35%, rgba(30,24,16,.85), rgba(4,4,8,.96) 75%);
+  text-align: center; padding: 30px;
+}
+#ending-kicker { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .34em; color: #c9a86a; }
+#ending-screen h1 { font-family: 'Cinzel', serif; font-size: 44px; letter-spacing: .14em; color: #ffeec2; margin: 12px 0; }
+#ending-text { max-width: 680px; font-size: 21px; line-height: 1.55; font-style: italic; color: #e8ddc8; }
+#ending-hook { max-width: 680px; font-size: 18px; line-height: 1.5; color: #b8a888; margin-top: 14px; }
+#ending-stats { margin-top: 16px; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: .16em; color: #9a8a68; }
+#ending-screen button { margin-top: 24px; padding: 12px 26px; font-size: 14px; }
+
+#fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .55s; z-index: 15; }
+#fade.on { opacity: 1; }
+
+@media (max-width: 900px) {
+  #dialogue-text { font-size: 17px; }
+  #inventory-hint { display: none; }
+  #title-screen h1 { font-size: 40px; }
+}
