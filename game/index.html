@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ECLIPSE: The Lost Mystery — Chapter 1: The Letter</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+
+  <div id="topbar">
+    <div id="location-name">BLACKWOOD — THE MARSH HOUSE</div>
+    <div id="chapter-name">CHAPTER 1 · THE LETTER</div>
+    <div id="top-buttons">
+      <button id="btn-journal" type="button" title="Investigation journal (J)">JOURNAL</button>
+      <button id="btn-hint" type="button" title="Hint (H)">HINT</button>
+      <button id="btn-save" type="button" title="Save / load">SAVE</button>
+      <button id="btn-mute" type="button" title="Sound on / off">SOUND</button>
+    </div>
+  </div>
+
+  <div id="hotspot-label"></div>
+  <div id="narrator"></div>
+
+  <div id="cover-chapters" class="hidden">
+    <div id="cover-chapters-title">CHOOSE YOUR CHAPTER</div>
+    <button id="elena-info-btn" type="button" title="Who is Elena Marsh?" aria-label="About Elena Marsh"></button>
+    <div id="cover-chapters-row">
+      <div class="cover-card">
+        <div class="cc-num">CHAPTER 1</div>
+        <div class="cc-title">THE LETTER</div>
+        <div class="cc-state">AVAILABLE</div>
+      </div>
+      <div class="cover-card locked">
+        <div class="cc-num">CHAPTER 2</div>
+        <div class="cc-title">THE OLD LIBRARY</div>
+        <div class="cc-state">🔒 COMPLETE CHAPTER 1 TO UNLOCK</div>
+      </div>
+      <div class="cover-card locked">
+        <div class="cc-num">CHAPTER 3</div>
+        <div class="cc-title">THE OBSERVATORY</div>
+        <div class="cc-state">🔒 COMPLETE CHAPTER 2 TO UNLOCK</div>
+      </div>
+      <div class="cover-card locked">
+        <div class="cc-num">CHAPTER 4</div>
+        <div class="cc-title">THE FORGOTTEN HOSPITAL</div>
+        <div class="cc-state">🔒 COMPLETE CHAPTER 3 TO UNLOCK</div>
+      </div>
+      <div class="cover-card locked">
+        <div class="cc-num">CHAPTER 5</div>
+        <div class="cc-title">THE UNDERGROUND LABORATORY</div>
+        <div class="cc-state">🔒 COMPLETE CHAPTER 4 TO UNLOCK</div>
+      </div>
+      <div class="cover-card locked">
+        <div class="cc-num">CHAPTER 6</div>
+        <div class="cc-title">THE DARK FOREST</div>
+        <div class="cc-state">🔒 COMPLETE CHAPTER 5 TO UNLOCK</div>
+      </div>
+      <div class="cover-card locked">
+        <div class="cc-num">CHAPTER 7</div>
+        <div class="cc-title">THE ABANDONED CHURCH</div>
+        <div class="cc-state">🔒 COMPLETE CHAPTER 6 TO UNLOCK</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chapter-info-backdrop" class="hidden"></div>
+  <div id="chapter-info" class="hidden">
+    <div id="chapter-info-kicker"></div>
+    <div id="chapter-info-title"></div>
+    <div id="chapter-info-meta"></div>
+    <div id="chapter-info-text"></div>
+    <div id="chapter-info-progress"></div>
+    <div id="chapter-info-buttons">
+      <button id="chapter-info-begin" type="button">BEGIN</button>
+      <button id="chapter-info-close" type="button">CLOSE</button>
+    </div>
+  </div>
+
+  <div id="dialogue" class="hidden">
+    <div id="speaker-portrait"></div>
+    <div id="dialogue-body">
+      <div id="speaker-name"></div>
+      <div id="dialogue-text"></div>
+      <div id="dialogue-choices"></div>
+      <button id="dialogue-next" type="button">Continue ▸</button>
+    </div>
+  </div>
+
+  <div id="inventory-bar">
+    <div id="inventory-label">EVIDENCE &amp; ITEMS</div>
+    <div id="inventory-slots"></div>
+    <div id="inventory-hint">Click an item to examine it. Click an item, then an object, to use it. Click two items to combine them.</div>
+  </div>
+
+  <div id="item-detail" class="hidden">
+    <div id="item-detail-name"></div>
+    <div id="item-detail-text"></div>
+    <button id="item-detail-close" type="button">Close</button>
+  </div>
+
+  <div id="journal-panel" class="hidden">
+    <div class="panel-title">INVESTIGATION JOURNAL</div>
+    <div id="journal-tabs">
+      <button data-tab="clues" type="button" class="active">Clues</button>
+      <button data-tab="people" type="button">People</button>
+      <button data-tab="places" type="button">Places</button>
+      <button data-tab="board" type="button">Evidence Board</button>
+    </div>
+    <div id="journal-content"></div>
+    <button id="journal-close" type="button">Close</button>
+  </div>
+
+  <div id="puzzle-panel" class="hidden">
+    <div class="panel-title" id="puzzle-title">WALL SAFE</div>
+    <div id="puzzle-body"></div>
+    <button id="puzzle-close" type="button">Step back</button>
+  </div>
+
+  <div id="hint-toast" class="hidden"></div>
+
+  <div id="save-panel" class="hidden">
+    <div class="panel-title">SAVE &amp; LOAD</div>
+    <div id="save-slots"></div>
+    <button id="save-close" type="button">Close</button>
+  </div>
+
+  <div id="title-screen">
+    <div id="title-eclipse"></div>
+    <h1>ECLIPSE</h1>
+    <h2>THE LOST MYSTERY</h2>
+    <p id="title-tagline">A letter from a woman dead fifteen years.<br>One house. One safe. One truth the town buried.</p>
+    <div id="title-buttons">
+      <button id="btn-begin" type="button">BEGIN CHAPTER 1</button>
+      <button id="btn-continue" type="button">CONTINUE</button>
+      <button id="btn-how" type="button">HOW TO PLAY</button>
+    </div>
+    <p id="title-foot">Point &amp; click adventure · Seven chapters · One truth the town buried</p>
+    <div id="how-panel" class="hidden">
+      <p><b>Left click</b> — walk to a place, use or take an object, talk to a character.<br>
+      <b>Double click</b> — move quickly.<br>
+      <b>Right click</b> — examine an object closely.<br>
+      <b>Hover</b> — see what an object is. The cursor changes with what it can do.<br>
+      <b>Inventory</b> — click an item to examine it; click an item, then an object, to use it; click two items to combine them.<br>
+      <b>J</b> journal · <b>H</b> hint · Your progress autosaves.</p>
+    </div>
+  </div>
+
+  <div id="ending-screen" class="hidden">
+    <div id="ending-kicker">CHAPTER 1 COMPLETE</div>
+    <h1 id="ending-title"></h1>
+    <p id="ending-text"></p>
+    <p id="ending-hook"></p>
+    <div id="ending-stats"></div>
+    <button id="ending-again" type="button">Play Chapter 1 again</button>
+    <button id="ending-next" type="button" class="hidden">Begin Chapter 2</button>
+  </div>
+
+  <div id="fade"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
